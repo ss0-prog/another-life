@@ -13,7 +13,7 @@ const KEY = "betsu-uchu:guide-note";
 const ALWAYS_SHOW = false;
 
 const NOTES = {
-  home: { title: "はじめる", body: "上のボタンをタップ" },
+  home: { title: "はじめる", body: "さっそく始めてみよう！" },
   wizard: { title: "進め方", body: "あなたの情報を選択してください。完全ランダムでも遊べます。\n(ここで選択した情報はこのシミュレートの用途以外には絶対に使用しません。情報はブラウザが記録し、クラウドには送信されません)" },
   play: { title: "見届ける", body: "一年ずつ進むシミュレートでは、いくつもの節目が訪れます。選択して、自分が思うがままに生きてみましょう。" },
 } as const;

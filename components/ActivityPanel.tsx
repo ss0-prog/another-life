@@ -49,7 +49,7 @@ export function ActivityPanel({ t, state, onStartLesson, onStopLesson, onStartPa
   if (p.prison)
     return (
       <div ref={root} className="mb-6 rounded-sm border border-line bg-panel/60 px-4 py-3 text-sm leading-7 tracking-wider text-haze">
-        服役中です({p.prison.until}歳で出所の予定)。出所するまで、活動や買い物はできません。
+        服役中です({p.prison.until}歳で出所の予定)。出所するまで活動や買い物はできません。
       </div>
     );
 
@@ -74,7 +74,7 @@ export function ActivityPanel({ t, state, onStartLesson, onStopLesson, onStartPa
   return (
     <div ref={root} className="mb-6 scroll-mt-28">
       <button type="button" onClick={() => { setOpen((o) => !o); if (open) setView(null); }} className="w-full border border-warm/60 bg-warm/10 px-4 py-2.5 text-xs font-bold tracking-[0.3em] text-mist hover:border-warm sm:text-base">
-        {open ? "活動をとじる" : "活動する"}
+        {open ? "とじる" : "活動する"}
       </button>
       {!open && <p className="mx-auto mt-1 w-fit text-left text-[11px] leading-4 tracking-wider text-dim">習い事・趣味(あわせて5つまで)・アルバイトなどを始められます</p>}
 
@@ -94,7 +94,7 @@ export function ActivityPanel({ t, state, onStartLesson, onStopLesson, onStartPa
           {viewNow === "part" && (
             <div className="mt-4 rounded-sm border border-line bg-panel/60 px-4 py-3">
               <p className="text-xs tracking-[0.3em] text-warm">アルバイト</p>
-              <p className="mt-1 text-[11px] leading-4 tracking-wider text-dim">★はあなたの性格に向いている仕事、△は苦手な仕事です。同時にひとつ。収入が増える一方勉強や体力に影響します。仕事に就くとアルバイトはやめることになります。</p>
+              <p className="mt-1 text-[11px] leading-4 tracking-wider text-dim">★はあなたの性格に向いている仕事、△は苦手な仕事です。収入が増える一方勉強や体力に影響します。</p>
               <p className="mt-1 text-[11px] leading-4 tracking-wider text-dim">収入は、その年・その地域の最低賃金にあわせて変わります。</p>
               {p.parttime ? (
                 <div className="mt-3 flex items-baseline justify-between gap-2 text-sm tracking-wider">
@@ -123,7 +123,7 @@ export function ActivityPanel({ t, state, onStartLesson, onStopLesson, onStartPa
                 {MEETINGS.filter((m) => m.show(p)).map((m) => {
                   const used = p.history.meetYear === p.age ? p.history.meetCount ?? 0 : 0;
                   const lackCash = p.age >= 18 && state.wallet.cash < m.costMan * 10000;
-                  const reason = used >= MEET_LIMIT ? `今年はもう${MEET_LIMIT}回出かけました` : lackCash ? "貯金が足りません" : state.queue.length > 0 ? "いまの選択を先にすませてください" : null;
+                  const reason = used >= MEET_LIMIT ? `今年はもう${MEET_LIMIT}回出かけました` : lackCash ? "貯金が足りません" : state.queue.length > 0 ? "選択してください" : null;
                   return (
                     <li key={m.id}>
                       <button type="button" disabled={Boolean(reason)} onClick={() => onMeet(m.id)} className={`${chipClass(false)} w-full !px-3 !py-2 !text-left !text-xs leading-5 ${reason ? "!cursor-not-allowed opacity-45" : ""}`}>
@@ -144,7 +144,7 @@ export function ActivityPanel({ t, state, onStartLesson, onStopLesson, onStartPa
           {viewNow === "shop" && (
             <div className="mt-4 rounded-sm border border-line bg-panel/60 px-4 py-3">
               <p className="text-xs tracking-[0.3em] text-warm">売買(買う・売る)</p>
-              <p className="mt-1 text-[11px] leading-4 tracking-wider text-dim">家や車、趣味の道具、保険など。値段は設計上の仮定(だいたいの目安)です。お金が足りないものは表示していません。</p>
+              <p className="mt-1 text-[11px] leading-4 tracking-wider text-dim">家や車、趣味の道具、保険など。値段は目安です。</p>
               {shopSellable(p).length > 0 && (
                 <div className="mt-3">
                   <p className="text-[11px] tracking-[0.2em] text-haze">持っているもの・売る</p>
@@ -198,7 +198,7 @@ export function ActivityPanel({ t, state, onStartLesson, onStopLesson, onStartPa
                 </ul>
               ) : (
                 <p className="mt-3 text-sm leading-7 tracking-wider text-haze">
-                  {p.history.pmPolicy === p.age ? "今年の経済対策は、すでに決めました。" : "いまは、経済対策をとるほどの不況ではありません。"}
+                  {p.history.pmPolicy === p.age ? "今年の経済対策を決定しました。" : "いまは経済対策をとるほどの不況ではありません。"}
                 </p>
               )}
             </div>
@@ -207,7 +207,7 @@ export function ActivityPanel({ t, state, onStartLesson, onStopLesson, onStartPa
           {viewNow === "office" && (
             <div className="mt-4 rounded-sm border border-line bg-panel/60 px-4 py-3">
               <p className="text-xs tracking-[0.3em] text-warm">出馬(選挙に立候補する)</p>
-              <p className="mt-1 whitespace-pre-line text-[11px] leading-4 tracking-wider text-dim">{"費用は、供託金と選挙運動の費用の合計です。供託金は、当選するか、一定の得票があれば戻ります(得票が基準に届かないと没収)。選挙運動の費用は、戻りません。\n当選すれば、議員などの仕事に就きます。供託金は法律の定め、運動費は収支報告の平均を目安にしています(市区町村・知事は仮定)。当選の確率は、設計上の目安です。"}</p>
+              <p className="mt-1 whitespace-pre-line text-[11px] leading-4 tracking-wider text-dim">{"費用は供託金と選挙運動の費用の合計です。供託金は、当選するか、一定の得票があれば戻ります(得票が基準に届かないと没収)。選挙運動の費用は原則戻りません。\n当選すれば議員などの仕事に就きます。供託金は法律の定め、運動費は収支報告の平均を目安にしています(市区町村・知事は仮定)。当選の確率は、設計上の目安です。"}</p>
               {p.office ? (
                 <p className="mt-3 text-sm tracking-wider text-mist">いま、{jpData.offices.find((x) => x.id === p.office!.id)?.label}として活動中です。</p>
               ) : (

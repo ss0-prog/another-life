@@ -25,11 +25,11 @@ export function PageShell({ title, lead, children }: { title: string; lead?: str
   );
 }
 
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
+export function Section({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="border-l-2 border-warm pl-3 text-base tracking-[0.15em] text-warm sm:pl-4 sm:text-xl sm:tracking-[0.2em]">{title}</h2>
-      <div className="mt-4 space-y-3 text-[13px] leading-7 tracking-wide text-mist sm:mt-5 sm:space-y-4 sm:text-base sm:leading-9 sm:tracking-wider">{softenNode(children)}</div>
+      {title && <h2 className="border-l-2 border-warm pl-3 text-base tracking-[0.15em] text-warm sm:pl-4 sm:text-xl sm:tracking-[0.2em]">{title}</h2>}
+      <div className={`${title ? "mt-4" : ""} space-y-3 text-[13px] leading-7 tracking-wide text-mist ${title ? "sm:mt-5" : ""} sm:space-y-4 sm:text-base sm:leading-9 sm:tracking-wider`}>{softenNode(children)}</div>
     </section>
   );
 }

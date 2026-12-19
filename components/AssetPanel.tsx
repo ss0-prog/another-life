@@ -163,7 +163,7 @@ export function AssetPanel({ t, state, month, onTrade, onStartStocks, onPlan, on
     return (
       <div className="flex flex-col">
         <h3 className="text-sm tracking-[0.3em] text-warm">{t.allowance}</h3>
-        <p className="mt-3 text-sm leading-7 tracking-wider text-haze">まだ、自分のお金は持っていません。お金のことは、家族が見てくれています。</p>
+        <p className="mt-3 text-sm leading-7 tracking-wider text-haze">実質ニート。お金のことは家族が見てくれています。むなしい。</p>
       </div>
     );
 
@@ -273,7 +273,7 @@ export function AssetPanel({ t, state, month, onTrade, onStartStocks, onPlan, on
                     <dd>{costs.total}万円</dd>
                   </div>
                 </dl>
-                <p className="mt-2">手取りから、この生活費を引いた黒字の一部が、貯金に回ります。残りは、保険・年金・ローンの返済・投資などに使われる想定です。収入が低いと、暮らしを切りつめます。年に1度、まとめて反映されます。</p>
+                <p className="mt-2">手取りから生活費を引いた黒字の一部が、貯金に回ります。残りは保険・年金・ローンの返済・投資などに使われる想定です。収入が低いと暮らしを切りつめます。年に1度、まとめて反映されます。</p>
                 <p className="mt-1">費目は、総務省の家計調査・全国家計構造調査(令和6年: 全国の消費支出は総世帯で月約25.1万円)と、文部科学省の学習費調査をもとにした目安です。</p>
               </div>
             )}

@@ -44,12 +44,12 @@ const years = (s: GameState, pred: (p: NonNullable<GameState["series"]>[number])
 
 export const ACHIEVEMENTS: Achievement[] = [
   // ---- 長寿 ----
-  { id: "age100", name: "百寿者", desc: "100歳まで生きた。", mark: "寿", rarity: "rare", trivia: "2025年9月時点で、日本の百歳以上は99,763人。調査が始まった1963年は153人だった。その約88%(87,784人)が、女性。", source: SRC_CENT, check: (s) => ageNow(s) >= 100 },
-  { id: "age105", name: "105歳の壁を越えた", desc: "105歳まで生きた。", mark: "寿", rarity: "rare", trivia: "日本人の平均寿命は、男性81.35歳・女性87.33歳(2025年)。105歳は、平均より20年前後も長く生きたことになる。", source: SRC_LIFE, check: (s) => ageNow(s) >= 105 },
+  { id: "age100", name: "百寿者", desc: "100歳まで生きた。", mark: "寿", rarity: "rare", trivia: "2025年9月時点で、日本の百歳以上は99,763人。その約88%(87,784人)が女性。", source: SRC_CENT, check: (s) => ageNow(s) >= 100 },
+  { id: "age105", name: "105歳の壁を越えた", desc: "105歳まで生きた。", mark: "寿", rarity: "rare", trivia: "日本人の平均寿命は、男性81.35歳・女性87.33歳(2025年)。105歳は平均より20年前後も長く生きたことになる。", source: SRC_LIFE, check: (s) => ageNow(s) >= 105 },
   { id: "age110", name: "超百寿者", desc: "110歳まで生きた。", mark: "超", rarity: "rare", trivia: "国内の百歳以上は約10万人いるが、110歳をこえる人はそのごく一部。2025年9月時点の国内の女性の最高齢は114歳だった。", source: SRC_CENT, check: (s) => ageNow(s) >= 110 },
   { id: "age115", name: "歴史に残る長寿", desc: "115歳まで生きた。", mark: "史", rarity: "legend", trivia: "2025年9月時点で、国内の最高齢(女性)は114歳。115歳はそれを上回る年齢。", source: SRC_CENT, check: (s) => ageNow(s) >= 115 },
   { id: "age120", name: "人類の最長老に並ぶ", desc: "120歳まで生きた。", mark: "極", rarity: "legend", trivia: "確認されている世界最高齢の記録は122歳(1997年没)。120歳をこえた人は記録のうえでもほぼいない。", source: SRC_GWR, check: (s) => ageNow(s) >= 120 },
-  { id: "age123", name: "最大寿命", desc: "このゲームの最大寿命、123歳まで生き抜いた。", mark: "限", rarity: "legend", secret: true, trivia: "確認されている世界最高齢の記録は122歳。", source: SRC_GWR, check: (s) => ageNow(s) >= 123 },
+  { id: "age123", name: "最大寿命", desc: "このゲームの最大寿命、123歳まで生き抜いた。", mark: "限", rarity: "legend", secret: true, trivia: "確認されている世界最高齢の記録は122歳。ギネスに認定。", source: SRC_GWR, check: (s) => ageNow(s) >= 123 },
 
   // ---- 暮らし・引っ越し ----
   { id: "move5", name: "引っ越し上手", desc: "暮らす場所を5回以上変えた。", mark: "移", rarity: "common", check: (s) => homes(s).length >= 6 },
@@ -88,7 +88,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "money10o", name: "大富豪", desc: "資産が10億円を超えた。", mark: "富", rarity: "legend", check: (s) => maxNet(s) >= 100000 },
   { id: "money100o", name: "桁ちがいの資産家", desc: "資産が100億円を超えた。", mark: "覇", rarity: "legend", check: (s) => maxNet(s) >= 1000000 },
   { id: "money1cho", name: "一兆円", desc: "資産が1兆円を超えた。", mark: "兆", rarity: "legend", secret: true, check: (s) => maxNet(s) >= 100000000 },
-  { id: "lottery", name: "宝くじ当せん", desc: "宝くじでまとまったお金が当たった。", mark: "当", rarity: "rare", check: (s) => hasEvent(s, /宝くじで、.+が当たった/) },
+  { id: "lottery", name: "宝くじ当せん", desc: "宝くじでまとまったお金が当たった。人生一発大逆転。", mark: "当", rarity: "rare", check: (s) => hasEvent(s, /宝くじで、.+が当たった/) },
   { id: "debtfree", name: "借金を返しきった", desc: "借金をすべて返した。", mark: "返", rarity: "common", check: (s) => s.person.history.debtCleared !== undefined },
   { id: "backfromzero", name: "どん底からの再起", desc: "住まいを失ったあと、もう一度暮らしを立て直した。", mark: "立", rarity: "rare", check: (s) => s.person.history.homelessEnd !== undefined },
   { id: "bankrupt", name: "転んでも、また", desc: "自己破産を経験した。", mark: "破", rarity: "common", check: (s) => s.person.bankrupt !== null && s.person.bankrupt !== undefined },

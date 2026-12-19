@@ -41,14 +41,14 @@ function SectionTitle({ id, children }: { id?: string; children: React.ReactNode
 
 // トップ画面の「このサイトでできること」。実際にある機能だけを、わかりやすく書く。
 const HOME_FEATURES = [
-  { tag: "分岐", title: "「もし、あのとき」の先を最期まで歩ける", body: "進学・仕事・住む場所・家族など、人生の分かれ道を選び、選ばなかった道の人生を一年ずつ見届けます。" },
-  { tag: "選択", title: "節目では、あなた自身が選ぶ", body: "就職・結婚・転職・引っ越し・離婚など、人生の節目で、時間が止まります。選んだ結果で、その先が変わります。" },
-  { tag: "リアル", title: "実際の統計をもとにした、暮らしとお金", body: "寿命・給料・最低賃金・景気・進学率などの公的統計をもとに、税金や生活費・ローン・借金・投資まで、お金のゆくえを見られます。" },
-  { tag: "職業", title: "200をこえる職業と、階級・役職", body: "警察官や自衛官の階級、会社の役職、議員から総理大臣まで。アスリートなら、大会やオリンピックをめざせます。" },
-  { tag: "運命", title: "病気・事故・恋・家族・まさかの出来事", body: "出会いや結婚・子育て・病気や災害、ときには犯罪や裁判まで。運命のいたずらは、人生ごとに別々に起こります。" },
-  { tag: "レポート", title: "最期に、その人生の物語が読める", body: "亡くなった理由や人生のまとめ・年表・資産や幸福度の移り変わりを、レポートで読み返せます。" },
-  { tag: "つながる", title: "誰かの人生を読む・実績を集める", body: "公開された、ほかの人の人生を読めます。人生で達成した実績は、コレクションに集まります。" },
-  { tag: "気軽", title: "ログインなしで、すぐ遊べる", body: "入力は、この端末の中だけで使います。条件を答えなくても、「ランダムで始める」で、すぐに別の人生へ。" },
+  { tag: "分岐", title: "「もしも、あのとき」", body: "進学・仕事・住む場所・家族など、あなたが思う人生の分かれ道を選び、その人生を一年ずつ見届けます。" },
+  { tag: "選択", title: "人生における節目", body: "就職・結婚・転職・引っ越し・離婚など、人生の節目がいくつかあります。いずれかを選択してください。" },
+  { tag: "リアル", title: "実際の統計をもとにした、暮らしとお金", body: "寿命・給料・最低賃金・景気・進学率などの公的統計をもとに、税金や生活費・ローン・借金・投資まで、自身のお金のシミュレートができます。" },
+  { tag: "職業", title: "200をこえる職業と、階級・役職", body: "警察官や自衛官の階級、会社の役職、議員から総理大臣まで。アスリートなら大会やオリンピックをめざせます。" },
+  { tag: "運命", title: "病気・事故・恋・家族など...", body: "出会いや結婚・子育て・病気や災害、ときには犯罪や裁判まで起こり得ます。" },
+  { tag: "レポート", title: "シミュレート後の振り返り", body: "亡くなった理由や人生のまとめ・年表・資産や幸福度の移り変わりをレポートで読み返せます。" },
+  { tag: "実績機能", title: "実績を集めるコレクション要素", body: "シミュレート内で達成した実績はコレクションページで参照できます。" },
+  { tag: "ログインなし", title: "すぐに遊べます", body: "ご自身で設定された入力はあなたの端末の中だけで使用されます。条件を答えなくても、「ランダムで始める」で遊ぶこともできます。" },
 ] as const;
 
 export default function Home() {
@@ -84,7 +84,7 @@ export default function Home() {
     };
     const onHome = () => {
       // 遊んでいる途中は、画面の中の確認(ブラウザの確認ダイアログは、使えない環境があるため)を出す。
-      if (phase.name === "play") setAsk({ message: "遊んでいる途中です。トップにもどりますか?(この人生は、保存されません)", yes: "トップにもどる", run: goHome });
+      if (phase.name === "play") setAsk({ message: "遊んでいる途中です。トップにもどりますか?(注:セーブされません)", yes: "トップにもどる", run: goHome });
       else goHome();
     };
     window.addEventListener("betsu-uchu:home", onHome);
@@ -133,7 +133,7 @@ export default function Home() {
     const onRestart = () => {
       if (!setup) return;
       const run = () => startPlay(setup.self, setup.branch, true);
-      if (phase.name === "play") setAsk({ message: "遊んでいる途中です。同じ条件ではじめからやり直しますか?(この人生は、保存されません)", yes: "やり直す", run });
+      if (phase.name === "play") setAsk({ message: "遊んでいる途中です。同じ条件ではじめからやり直しますか?(注:セーブされません)", yes: "やり直す", run });
       else run();
     };
     window.addEventListener("betsu-uchu:restart", onRestart);
@@ -257,15 +257,14 @@ export default function Home() {
                   <div className="mt-5 grid gap-3 sm:grid-cols-2">
                     <button type="button" onClick={() => startPlay(saved.self, saved.branch)} className="border border-warm/70 bg-warm/10 px-4 py-3 text-sm font-bold tracking-[0.2em] text-mist transition-colors hover:border-warm hover:bg-warm/20">
                       {t.home.useSaved}
-                      <span className="mt-1 block text-[11px] font-normal tracking-wider text-haze">同じターニングポイントですぐに始める</span>
+                      <span className="mt-1 block text-[11px] font-normal tracking-wider text-haze">同じターニングポイント設定ですぐに始める</span>
                     </button>
                     <button type="button" onClick={() => { setPrefill(saved.self); setPhase({ name: "wizard" }); }} className="border border-warm/70 px-4 py-3 text-sm font-bold tracking-[0.2em] text-mist transition-colors hover:border-warm hover:bg-warm/10">
                       {t.home.changeBranch}
-                      <span className="mt-1 block text-[11px] font-normal tracking-wider text-haze">いまのあなたはそのまま別の道を選ぶ</span>
                     </button>
                   </div>
                   <button type="button" onClick={() => { profileLocal.clear(); setSaved(null); }} className="mt-4 text-xs tracking-wider text-dim underline-offset-4 hover:text-mist hover:underline">
-                    この端末の記憶を消す
+                    この端末における設定を削除する
                   </button>
                 </div>
               )}

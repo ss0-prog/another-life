@@ -52,7 +52,7 @@ export function CompareResult({ t, real, alt, onSave, canPublish, publishEnabled
         {/* 二つの文章は、文字の大きさはちがっても、左の端と右の端を、そろえる(同じ幅で、両端をそろえる) */}
         <div className="mx-auto mt-3 w-full max-w-lg text-left">
           <p data-no-og className="text-justify text-xs leading-6 tracking-wider text-dim [text-justify:inter-character]">※ これはあくまでシミュレーションです。占いや予言ではなくあなたの実際の人生や将来を、当てたり保証したりするものでは決してありません。</p>
-          <p data-no-og className="mt-6 text-justify text-sm leading-8 tracking-wider text-haze [text-justify:inter-character]">{t.lead}</p>
+          {t.lead && <p data-no-og className="mt-6 text-justify text-sm leading-8 tracking-wider text-haze [text-justify:inter-character]">{t.lead}</p>}
         </div>
       </FadeIn>
 
@@ -68,8 +68,8 @@ export function CompareResult({ t, real, alt, onSave, canPublish, publishEnabled
       <FadeIn delay={0.8}>
         <StatsCompare
           lines={[
-            { label: others.length ? `宇宙1: ${altLabel ?? "あなた"}` : "あなた", color: "var(--color-warm)", series: alt.series ?? [], deathAge: alt.deathAge },
-            ...others.map((o, i) => ({ label: `宇宙${i + 2}: ${o.label}`, color: OTHER_COLORS[i % OTHER_COLORS.length], series: o.life.series ?? [], deathAge: o.life.deathAge })),
+            { label: altLabel ?? "", color: "var(--color-warm)", series: alt.series ?? [], deathAge: alt.deathAge },
+            ...others.map((o, i) => ({ label: o.label, color: OTHER_COLORS[i % OTHER_COLORS.length], series: o.life.series ?? [], deathAge: o.life.deathAge })),
           ]}
         />
       </FadeIn>
@@ -80,12 +80,10 @@ export function CompareResult({ t, real, alt, onSave, canPublish, publishEnabled
 
       {others.length > 0 && (
         <FadeIn delay={1.6} className="mx-auto mt-14 max-w-7xl">
-          <h3 className="text-center text-sm tracking-[0.3em] text-mist">同じ運命のほかの宇宙</h3>
-          <p className="mt-1 text-center text-xs tracking-wider text-dim">景気・空模様・めぐり合わせは同じで、選んだ道だけがちがう人生です</p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {others.map((o, i) => (
               <div key={i} className="rounded-sm border border-line bg-panel/80 px-5 py-4" style={{ borderTop: `2px solid ${OTHER_COLORS[i % OTHER_COLORS.length]}` }}>
-                <p className="text-sm tracking-[0.15em]" style={{ color: OTHER_COLORS[i % OTHER_COLORS.length] }}>宇宙{i + 2}: {o.label}</p>
+                <p className="text-sm tracking-[0.15em]" style={{ color: OTHER_COLORS[i % OTHER_COLORS.length] }}>{o.label}</p>
                 <p className="mt-2 text-sm leading-7 tracking-wider text-mist">
                   {o.life.deathAge}歳で{o.life.deathCause ? `(${o.life.deathCause})` : ""}人生を終えた ・ 資産 {o.life.assets.total.toLocaleString("ja-JP")}万円 ・ 幸福度 {Math.round(o.life.stats.joy)}
                 </p>
@@ -177,7 +175,7 @@ export function CompareResult({ t, real, alt, onSave, canPublish, publishEnabled
             {t.card}
           </button>
         </div>
-        <ShareButtons text="選ばなかった道の先にもわたしの人生があった。もうひとつの人生を歩いてみた。" path="/" />
+        <ShareButtons text="" path="/" />
         <button type="button" onClick={onAgain} className="text-xs tracking-[0.3em] text-haze underline-offset-8 transition-colors hover:text-mist hover:underline">
           {t.again}
         </button>
@@ -187,7 +185,7 @@ export function CompareResult({ t, real, alt, onSave, canPublish, publishEnabled
   );
 }
 
-const JOY_WORD = (joy: number) => (joy >= 70 ? "満ち足りた" : joy >= 50 ? "おおむね穏やかな" : joy >= 35 ? "苦しさも多かった" : "つらさの多かった");
+const JOY_WORD = (joy: number) => (joy >= 70 ? "満ち足りた" : joy >= 50 ? "おおむね穏やかな" : joy >= 35 ? "苦悩の多かった" : "苦難の多かった");
 
 // 人生ひとつ分の、まとめ。亡くなった理由と、どんな人生だったかを、はじめに、文章で書く。
 function LifeStory({ t, heading, life, accent }: { t: Messages["result"]; heading: string; life: LifeSummary; accent: "cool" | "warm" }) {
@@ -329,7 +327,7 @@ function DeathExplain({ death }: { death: NonNullable<LifeSummary["death"]> }) {
   const d = DISEASES[death.disease];
   return (
     <div className="mx-auto mt-6 w-full rounded-sm border border-line bg-void/40 px-4 py-4 text-left">
-      <p className="text-xs tracking-[0.3em] text-haze">なぜ亡くなったのか</p>
+      <p className="text-xs tracking-[0.3em] text-haze">死亡理由</p>
       <p className="mt-2 text-sm font-bold tracking-wider text-mist">原因: {death.cause}</p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-7 tracking-wider text-haze">
         {death.reasons.map((r, i) => (
@@ -371,8 +369,8 @@ const OTHER_COLORS = ["var(--color-s-bonds)", "var(--color-s-health)", "var(--co
 // 人生の、資産と幸福度の移り変わり。複数の宇宙を試したときは、重ねて見られる。
 function SeriesChart({ alt, altLabel, others }: { alt: LifeSummary; altLabel?: string; others: { label: string; life: LifeSummary }[] }) {
   const lines = [
-    { label: others.length ? `宇宙1: ${altLabel ?? "あなた"}` : "あなた", color: "var(--color-warm)", series: alt.series ?? [] },
-    ...others.map((o, i) => ({ label: `宇宙${i + 2}: ${o.label}`, color: OTHER_COLORS[i % OTHER_COLORS.length], series: o.life.series ?? [] })),
+    { label: altLabel ?? "", color: "var(--color-warm)", series: alt.series ?? [] },
+    ...others.map((o, i) => ({ label: o.label, color: OTHER_COLORS[i % OTHER_COLORS.length], series: o.life.series ?? [] })),
   ];
   const all = lines.flatMap((l) => l.series);
   if (all.length < 2) return null;

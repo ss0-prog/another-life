@@ -12,7 +12,7 @@ const pn = (p: Person) => (p.partner ? `${p.partner.given}さん` : "気にな�
 
 const EVENTS: Record<ConcernKind, Ev[]> = {
   romance: [
-    { text: () => "友人に誘われた飲み会で、気になる人に出会った", delta: { joy: 3, bonds: 2 }, when: noPartner, effect: (p, r, d) => ((p.partner = randomPartner(r, d, p.age, "crush", p.mbti, p)), null) },
+    { text: () => "友人に誘われた飲み会で気になる人に出会った", delta: { joy: 3, bonds: 2 }, when: noPartner, effect: (p, r, d) => ((p.partner = randomPartner(r, d, p.age, "crush", p.mbti, p)), null) },
     { text: (p) => `${pn(p)}と連絡を取り合うようになった`, delta: { joy: 4, bonds: 3 }, when: (p) => p.partner?.status === "crush" },
     { text: () => "マッチングアプリで何人かとやりとりしたが、ピンとくる人はいなかった", delta: { joy: -2, bonds: 1 }, when: (p) => noPartner(p) && yearOf(p) >= SINCE.matching },
     { text: () => "気になる人に声をかけられずに後悔した", delta: { joy: -3 }, when: noPartner },
@@ -22,7 +22,7 @@ const EVENTS: Record<ConcernKind, Ev[]> = {
     { text: () => "友人の恋愛の話を聞いてうらやましくなった", delta: { joy: -2 }, when: noPartner },
   ],
   friends: [
-    { text: () => "久しぶりに友人と会って夜まで語り合った", delta: { joy: 5, bonds: 4 } },
+    { text: () => "久しぶりに友人と会って朝まで語り合った", delta: { joy: 5, bonds: 4 } },
     { text: () => "友人との約束が続けて流れて少しさみしくなった", delta: { joy: -3, bonds: -1 } },
     { text: () => "気の合う新しい友人ができた", delta: { joy: 4, bonds: 5 } },
     { text: () => "友人とのささいな行き違いで気まずくなった", delta: { joy: -4, bonds: -2 } },

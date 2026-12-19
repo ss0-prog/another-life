@@ -194,9 +194,9 @@ const jobKw: Record<string, RegExp | undefined> = Object.fromEntries(jpData.jobs
 // かんたんは、最低限の質問だけ。答えなかった項目は、年齢や住んでいる場所から、ふつうの値でおぎなう。
 export type Level = 1 | 2 | 3;
 export const LEVELS: { level: Level; name: string; sub: string; note: string }[] = [
-  { level: 1, name: "簡単に", sub: "約11問・1分", note: "年齢・仕事・結婚など最低限だけ。まず試してみたい人に。" },
-  { level: 2, name: "普通", sub: "約19問・3分", note: "住まい・貯金・持病なども答える。結果があなたに近づく。" },
-  { level: 3, name: "詳しく", sub: "約28問・4分", note: "専攻・性格・いまの暮らしの感覚まで。いちばんあなたに近い。" },
+  { level: 1, name: "簡単に", sub: "約11問・1分", note: "まず試してみたい人に。" },
+  { level: 2, name: "普通", sub: "約19問・3分", note: "貯金・持病など、さらに詳しく答える。" },
+  { level: 3, name: "詳しく", sub: "約28問・4分", note: "専攻・性格・いまの暮らしの感覚まで答える。" },
 ];
 const STEP_LEVEL: Partial<Record<keyof Values, Level>> = {
   orientation: 2, condition: 2, ailment: 2, workStyle: 2, region: 2, housing: 2, kids: 2, savings: 2, debt: 2,
@@ -215,22 +215,22 @@ function stepsFor(v: Values, selfAge: number | undefined, level: Level = 3): Ste
     .filter((s) => levelOf(s.id) <= level)
     // 15歳未満には、性自認と惹かれる相手は、聞かない。
     .filter((s) => !((s.id === "genderId" || s.id === "orientation") && (selfAge ?? 99) < 15))
-    .map((s) => (s.id === "occ" && tooOld && s.groups ? { ...s, options: s.groups[0].options, groups: [s.groups[0]], prompt: "90歳をこえると仕事を続けることは、難しくなります。いまの暮らしを選んでください。" } : s));
+    .map((s) => (s.id === "occ" && tooOld && s.groups ? { ...s, options: s.groups[0].options, groups: [s.groups[0]], prompt: "90歳をこえると仕事を続けることは難しくなります。" } : s));
 }
 
 function allStepsFor(v: Values, selfAge: number | undefined): Step[] {
   // 18歳未満は、学歴・仕事・結婚・貯金などは聞かない(学生で、実家で暮らす前提)。
   const minor = (selfAge ?? 99) < 18;
   const steps: Step[] = [
-    { id: "age", node: "いまの年齢", q: "いま何歳ですか？", prompt: "10歳から90歳まで遊べます。あなたの「いま」からはじめます。", input: "number", min: 10, max: 90, unit: "歳", label: (r) => `${r}歳` },
+    { id: "age", node: "いまの年齢", q: "いま何歳ですか？", prompt: "10歳から90歳まで遊べます。", input: "number", min: 10, max: 90, unit: "歳", label: (r) => `${r}歳` },
     { id: "prefecture", node: "生まれた場所", q: "どこで生まれましたか？", prompt: "生まれた都道府県を選んでください。", input: "select", options: jpData.prefectures.map((p) => ({ value: p.name, label: p.name })), label: (r) => `${r}生まれ` },
-    { id: "sex", node: "性別", q: "あなたの性別を教えてください。", prompt: "生まれたときの性別は平均寿命や賃金の統計の計算に使い、性自認は恋人や家族の描き方に使います。答えなくても進めます。", input: "chips", options: SEX, label: (r) => SEX_SHORT[r] ?? r },
-    { id: "orientation", node: "惹かれる相手", q: "どんな人に惹かれますか？", prompt: "出会う恋人の性や、家族のかたちに使います。この答えは、公開される結果には含まれません。答えなくても進めます(そのときは、異性として進みます)。", input: "chips", options: ORIENTATION, label: (r) => (r ? optLabel(ORIENTATION, r) : "答えない") },
+    { id: "sex", node: "性別", q: "あなたの性別を教えてください。", prompt: "スキップできます。", input: "chips", options: SEX, label: (r) => SEX_SHORT[r] ?? r },
+    { id: "orientation", node: "惹かれる相手", q: "どんな人に惹かれますか？", prompt: "スキップできます。", input: "chips", options: ORIENTATION, label: (r) => (r ? optLabel(ORIENTATION, r) : "答えない") },
     {
       id: "condition",
       node: "先天性の持病",
       q: "先天性の持病はありますか？",
-      prompt: "生まれつきの持病は健康や寿命にわずかに影響します。答えたくなければ「とくになし」を選んでください。",
+      prompt: "スキップできます。",
       input: "chips",
       options: jpData.conditions.map((c) => ({ value: c.id, label: c.label })),
       label: (r) => (r === "none" ? "持病なし" : (jpData.conditions.find((c) => c.id === r)?.label ?? r)),
@@ -239,15 +239,15 @@ function allStepsFor(v: Values, selfAge: number | undefined): Step[] {
       id: "ailment",
       node: "いまの持病",
       q: "現在持病はありますか？",
-      prompt: "いま通院や治療をしている病気です(先天性とは別。生活習慣や年齢でかかったものを含みます)。健康や寿命、収入にあたえる影響はゲーム内の目安です。",
+      prompt: "いま通院や治療をしている病気です(先天性とは別。生活習慣や年齢でかかったものを含みます)。",
       input: "chips",
       options: jpData.ailments.map((a) => ({ value: a.id, label: a.label })),
       label: (r) => (r === "none" ? "持病なし" : (jpData.ailments.find((a) => a.id === r)?.label ?? r)),
     },
-    { id: "mbti", node: "MBTI", q: "MBTIはわかりますか？", prompt: "性格タイプの診断です。人づきあいや選択の傾向に少しだけ影響します。わからなければ飛ばせます。", input: "chips", options: [{ value: "", label: "わからない・答えない" }, ...MBTI.map((m) => ({ value: m, label: m, sub: MBTI_NAME[m] }))], label: (r) => (r ? typeLabel(r) : "MBTIなし") },
+    { id: "mbti", node: "MBTI", q: "MBTIはわかりますか？", prompt: "性格タイプの診断です。人づきあいや選択の傾向に少しだけ影響します。スキップもできます。", input: "chips", options: [{ value: "", label: "わからない・答えない" }, ...MBTI.map((m) => ({ value: m, label: m, sub: MBTI_NAME[m] }))], label: (r) => (r ? typeLabel(r) : "MBTIなし") },
   ];
   if (!minor) {
-    steps.push({ id: "school", node: "学校", q: "いま学校に通っていますか？", prompt: "在学中ならその学校を選んでください。卒業後の進路や就職は人生の中で選べます。", input: "chips", options: SCHOOL, label: (r) => (r === "none" ? "在学していない" : `${optLabel(SCHOOL, r)}に在学中`) });
+    steps.push({ id: "school", node: "学校", q: "いま学校に通っていますか？", prompt: "在学中ならその学校を選んでください。", input: "chips", options: SCHOOL, label: (r) => (r === "none" ? "在学していない" : `${optLabel(SCHOOL, r)}に在学中`) });
   }
   if (!minor && v.school && v.school !== "none") {
     steps.push({ id: "yearsLeft", node: "卒業まで", q: "卒業まであと何年ですか？", prompt: "卒業した年から働き始めます。", input: "chips", options: YEARS_LEFT, label: (r) => (Number(r) <= 1 ? "1年以内に卒業" : `卒業まであと${Number(r) >= 6 ? "5年以上" : r + "年"}`) });
@@ -308,15 +308,15 @@ function allStepsFor(v: Values, selfAge: number | undefined): Step[] {
   steps.push({ id: "region", node: "住んでいる場所", q: "いまどんな地域に住んでいますか？", prompt: "大都市・地方などおおまかな分類です。給料や物価、仕事の探しやすさが変わります。", input: "chips", options: REGION, label: (r) => optLabel(REGION, r) });
   if (!minor)
     steps.push(
-    { id: "housing", node: "住まい", q: "住まいは？", prompt: "持ち家・賃貸・実家のどれか。毎年の出費や貯金のたまり方が変わります。", input: "chips", options: HOUSING, label: (r) => optLabel(HOUSING, r) },
+    { id: "housing", node: "住まい", q: "住まいは？", prompt: "毎年の出費や貯金のたまり方が変わります。", input: "chips", options: HOUSING, label: (r) => optLabel(HOUSING, r) },
     { id: "married", node: "結婚", q: "結婚していますか？", prompt: "家族の状況は収入や支出、つながりに影響します。", input: "chips", options: MARITAL, label: (r) => optLabel(MARITAL, r) },
   );
-  if (!minor && (v.marital === "yes" || v.marital === "partnered")) steps.push({ id: "partnerName", node: "配偶者", q: v.marital === "partnered" ? "パートナーの名前を書きますか？" : "配偶者の名前を書きますか？", prompt: "書かなくても大丈夫です(空欄なら、名前はランダムに決まります)。もうひとりのあなたも分岐の時点で結婚していれば、この人と暮らしています。", input: "optionalText", label: (r) => (r ? `配偶者は${r}さん` : "配偶者の名前は未記入") });
+  if (!minor && (v.marital === "yes" || v.marital === "partnered")) steps.push({ id: "partnerName", node: "配偶者", q: v.marital === "partnered" ? "パートナーの名前" : "配偶者の名前", prompt: "書かなくても大丈夫です(空欄なら、名前はランダムに決まります)。", input: "optionalText", label: (r) => (r ? `配偶者は${r}さん` : "配偶者の名前は未記入") });
   if (!minor && v.marital && v.marital !== "no") steps.push({ id: "kids", node: "子ども", q: "お子さんは？", prompt: "", input: "chips", options: [0, 1, 2, 3].map((n) => ({ value: String(n), label: `${n}${n === 3 ? "人以上" : "人"}` })), label: (r) => `子ども${r}人` });
   if (!minor && v.marital && v.marital !== "no" && (v.kids ?? 0) > 0) {
     for (let i = 1; i <= (v.kids ?? 0); i++) {
       const key = `kidAge${i}` as "kidAge1" | "kidAge2" | "kidAge3";
-      steps.push({ id: key, node: `第${i}子`, q: `第${i}子はあなたが何歳のときに生まれましたか？`, prompt: i === 1 ? "年齢と性別を答えます。ターニングポイントよりも前に生まれていた子どもは、もうひとりのあなたにもいます(名前は、まだありません)。" : "年齢と性別を答えます。", input: "number", withSex: true, min: 15, max: selfAge ?? 90, unit: "歳", default: Math.max(18, (selfAge ?? 30) - 4 * i), label: (r) => { const [age, sx] = r.split("|"); return `第${i}子は${age}歳のとき${sx === "boy" ? "(男子)" : sx === "girl" ? "(女子)" : ""}`; } });
+      steps.push({ id: key, node: `第${i}子`, q: `第${i}子はあなたが何歳のときに生まれましたか？`, prompt: i === 1 ? "年齢と性別" : "年齢と性別を入力", input: "number", withSex: true, min: 15, max: selfAge ?? 90, unit: "歳", default: Math.max(18, (selfAge ?? 30) - 4 * i), label: (r) => { const [age, sx] = r.split("|"); return `第${i}子は${age}歳のとき${sx === "boy" ? "(男子)" : sx === "girl" ? "(女子)" : ""}`; } });
     }
   }
   if (!minor) steps.push({ id: "savings", node: "資産", q: "いまの資産は？", prompt: "預貯金や投資などいま持っているお金の合計です。わかる範囲で。空欄なら年齢から見積もります。", input: "optionalNumber", min: 0, unit: "万円", label: (r) => (r === "" ? "資産は見積もり" : `資産${Number(r).toLocaleString("ja-JP")}万円`) });
@@ -333,14 +333,14 @@ function allStepsFor(v: Values, selfAge: number | undefined): Step[] {
       label: (r) => `${sq.node}: ${sq.options.find((o) => o.value === r)?.label ?? "未回答"}`,
     });
   }
-  steps.push({ id: "kind", node: "ターニングポイント", q: "あなたの人生のターニングポイントは？", prompt: "「あのとき別の道を選んでいたら」と思う場面を、大まかに選びます。このあとそのときの思いと具体的な道を、順に聞きます。ここからもうひとりのあなたの人生が始まります。", input: "chips", options: KINDS.filter((k) => (selfAge ?? 99) > jpData.branches[k].minAge).map((k) => ({ value: k, label: jpData.branches[k].label })), label: (r) => `ターニングポイント: ${jpData.branches[r as BranchKind].label}` });
+  steps.push({ id: "kind", node: "ターニングポイント", q: "あなたの人生のターニングポイントは？", prompt: "「あのとき別の道を選んでいたら」と思う場面を選択してください。", input: "chips", options: KINDS.filter((k) => (selfAge ?? 99) > jpData.branches[k].minAge).map((k) => ({ value: k, label: jpData.branches[k].label })), label: (r) => `ターニングポイント: ${jpData.branches[r as BranchKind].label}` });
   if (v.kind) {
     const age = selfAge ?? 30;
-    steps.push({ id: "branchAge", node: "分岐した年齢", q: "それは何歳のときでしたか？", prompt: "あなたの今より前の年齢を入れてください。", input: "number", min: jpData.branches[v.kind].minAge, max: age - 1, unit: "歳", default: Math.max(jpData.branches[v.kind].minAge, Math.min(jpData.branches[v.kind].defaultAge, age - 1)), label: (r) => `${r}歳のとき` });
+    steps.push({ id: "branchAge", node: "分岐した年齢", q: "それは何歳のときでしたか？", prompt: "当時の年齢を入れてください。", input: "number", min: jpData.branches[v.kind].minAge, max: age - 1, unit: "歳", default: Math.max(jpData.branches[v.kind].minAge, Math.min(jpData.branches[v.kind].defaultAge, age - 1)), label: (r) => `${r}歳のとき` });
   }
   if (v.kind && v.branchAge !== undefined) {
     const br = jpData.branches[v.kind];
-    steps.push({ id: "motive", node: "そのときの思い", q: "そのときどんな思いがありましたか？", prompt: v.kind === "job" ? "あてはまる思いを、いくつでも選べます。ここで具体的な職種の候補が絞られます。" : "あてはまる思いを、いくつでも選べます。ここで具体的な道の候補が絞られます。", input: "multi", options: br.motives.map((m) => ({ value: m.id, label: branchAsk[`${v.kind}.motive.${m.id}`] ?? m.label, sub: m.note })), label: (r) => r.split(",").map((id) => br.motives.find((m) => m.id === id)?.label ?? id).join("・") });
+    steps.push({ id: "motive", node: "そのときの思い", q: "そのときどんな思いがありましたか？", prompt: v.kind === "job" ? "複数選択可。" : "複数選択可。", input: "multi", options: br.motives.map((m) => ({ value: m.id, label: branchAsk[`${v.kind}.motive.${m.id}`] ?? m.label, sub: m.note })), label: (r) => r.split(",").map((id) => br.motives.find((m) => m.id === id)?.label ?? id).join("・") });
   }
   if (v.kind && v.branchAge !== undefined && v.motive) {
     const br = jpData.branches[v.kind];
@@ -354,7 +354,7 @@ function allStepsFor(v: Values, selfAge: number | undefined): Step[] {
       const occs = (Object.keys(OCC_LABEL) as Occ[]).filter((o) => jobs.some((j) => j.occ === o));
       steps.push({
         id: "option",
-        node: "選ばなかった職種",
+        node: "職種",
         q: "具体的にはどの職種に進みたかったですか？",
         prompt: `${jobs.length}の職種から選べます。書く・声・五十音・分類のどれでも探せます。あなたが実際に就いた仕事はここには出ません。`,
         input: "select",
@@ -368,7 +368,7 @@ function allStepsFor(v: Values, selfAge: number | undefined): Step[] {
       let options = br.options.filter((o) => (anyOpen || picked.some((m) => m.options?.includes(o.id))) && (!selfLike || !o.matches(selfLike)));
       // その思いに合う道が、ほかにないとき(すでに、いちばん上の学歴など)は、いまの道以外の、すべての道から選べる。
       if (options.length === 0) options = br.options.filter((o) => !selfLike || !o.matches(selfLike));
-      steps.push({ id: "option", node: "選ばなかった道", q: "具体的にはどの道を選びたかったですか？", prompt: "あなたが実際に歩んだ道はここには出ません。", input: "chips", options: options.map((o) => ({ value: o.id, label: branchAsk[`${v.kind}.option.${o.id}`] ?? o.label })), label: (r) => br.options.find((o) => o.id === r)?.label ?? r });
+      steps.push({ id: "option", node: "どうなりたかった？", q: "具体的にはどの道を選びたかったですか？", prompt: "", input: "chips", options: options.map((o) => ({ value: o.id, label: branchAsk[`${v.kind}.option.${o.id}`] ?? o.label })), label: (r) => br.options.find((o) => o.id === r)?.label ?? r });
     }
   }
   return steps;
@@ -945,7 +945,7 @@ export function TreeWizard({ t, onSubmit, onRandom, auth, prefill }: Props) {
             </div>
             <button type="button" onClick={startRandom} disabled={rewinding} className="group mt-2 flex w-full flex-col items-center border border-warm/60 bg-warm/5 px-3 py-2.5 sm:mt-4 sm:px-4 sm:py-4 text-center transition-colors hover:border-warm hover:bg-warm/10 disabled:opacity-50">
               <span className="text-base font-bold tracking-[0.2em] text-mist sm:text-lg">ランダムで始める</span>
-              <span className="font-gothic mt-1 text-xs leading-5 tracking-wider text-haze sm:leading-6">年齢・仕事・ターニングポイントまで、すべてランダムに決めて、すぐに始めます。</span>
+              <span className="font-gothic mt-1 text-xs leading-5 tracking-wider text-haze sm:leading-6">年齢・仕事・ターニングポイントまで、すべてランダム。</span>
             </button>
           </motion.div>
         ) : (
@@ -969,7 +969,7 @@ export function TreeWizard({ t, onSubmit, onRandom, auth, prefill }: Props) {
 
               {step.input === "multi" && (
                 <div className="mt-6 flex flex-col items-center gap-5">
-                  <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="あてはまるものを、いくつでも選べます">
+                  <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="複数選択可">
                     {step.options!.map((o) => {
                       const on = multiPick.includes(o.value);
                       return (
@@ -1034,7 +1034,7 @@ export function TreeWizard({ t, onSubmit, onRandom, auth, prefill }: Props) {
                     type="text"
                     maxLength={12}
                     value={text}
-                    placeholder="名前(12文字まで・空欄でもOK)"
+                    placeholder="名前(12文字まで・空欄可)"
                     onChange={(e) => setText(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && commit(text.trim())}
                     className="w-64 border-b border-line bg-transparent py-2 text-center text-xl tracking-[0.2em] text-mist outline-none placeholder:text-sm placeholder:text-dim focus:border-haze"

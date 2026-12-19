@@ -2002,7 +2002,7 @@ export const eventQuestions: EventQuestionDef[] = [
       title: "限界のサイン",
       prompt: "無理を重ねた体と心が、悲鳴をあげています。",
       options: [
-        opt("leave", p0.employment === "self" ? "仕事を減らして、休む" : "休職して、休む", (p) => ((p.payMult *= 0.94), bump(p, { health: 10, money: -2 }), p.employment === "self" ? "仕事を減らして、しばらく静かに過ごした" : "休職して、しばらく静かに過ごした"), { auto: true, detail: () => "収入は一時的に下がるが、回復のための時間が持てる。" }),
+        opt("leave", p0.employment === "self" ? "仕事を減らして、休む" : "休職して休む", (p) => ((p.payMult *= 0.94), bump(p, { health: 10, money: -2 }), p.employment === "self" ? "仕事を減らして、しばらく静かに過ごした" : "休職して、しばらく静かに過ごした"), { auto: true, detail: () => "収入は一時的に下がるが、回復のための時間が持てる。" }),
         opt("push", "無理して、続ける", (p, r) => {
           if (r() < 0.45) return (bump(p, { health: -12, money: -3 }), "無理を続けたあげく、倒れて入院した");
           return (bump(p, { health: -4 }), "なんとか踏ん張って、働き続けた");
@@ -2070,7 +2070,7 @@ export const eventQuestions: EventQuestionDef[] = [
           }
           return "入院して治療を受けたが、長い付き合いになりそうだ";
         }, { auto: true, detail: () => "費用は数万〜数十万円ほど(高額療養費制度で、自己負担には上限がある)。" }),
-        opt("family", "家族に支えられながら、通院を続ける", (p, r) => {
+        opt("family", "家族に支えられながら通院を続ける", (p, r) => {
           addCash(p, -20);
           bump(p, { bonds: 4, health: 12, joy: 8 });
           if (r() < 0.45 + p.stats.bonds / 300) {
@@ -2102,10 +2102,10 @@ export const eventQuestions: EventQuestionDef[] = [
       options: [
         opt("tell", "先生や親に相談する", (p, r) => {
           bump(p, { bonds: 4, joy: 12 });
-          if (r() < 0.65) return "先生や親に打ち明け、周りが動いてくれて、状況が少しずつ変わった";
-          return "打ち明けたが、すぐには状況は変わらなかった。それでも、味方がいると思えた";
+          if (r() < 0.65) return "先生や親に打ち明け、周りが動いてくれて状況が少しずつ変わった";
+          return "打ち明けたが、すぐには状況は変わらなかった。それでも味方がいると思えた";
         }, { auto: true }),
-        opt("endure", "誰にも言わず、耐える", (p) => (bump(p, { joy: -8, health: -4 }), "誰にも言えず、ひとりで耐え続けた"), { detail: () => "心が大きくすり減る。" }),
+        opt("endure", "誰にも言わず耐える", (p) => (bump(p, { joy: -8, health: -4 }), "誰にも言えずひとりで耐え続けた"), { detail: () => "心が大きくすり減る。" }),
         opt("skip", "学校を休む", (p) => (bump(p, { learn: -3, health: 2, joy: 4 }), "しばらく学校を休み、家で静かに過ごした")),
         opt("move", "環境を変える(転校や進路の変更)", (p, r, d) => (bump(p, { bonds: -2, joy: 8 }), (p.region = p.birthRegion), "思い切って環境を変え、新しい場所でやり直すことにした")),
       ],
@@ -2124,7 +2124,7 @@ export const eventQuestions: EventQuestionDef[] = [
           addCash(p, -20);
           if (r() < 0.65) return (bump(p, { bonds: -2 }), "少額を出したが、お金は戻ってこなかった");
           addCash(p, 30);
-          return "少額を出して、小さな利益を得た";
+          return "少額を出して小さな利益を得た";
         }, { cost: () => 20, detail: () => "約20万円。戻らないことが多い。" }),
         opt("big", "大金をつぎこむ", (p, r) => {
           addCash(p, -200);

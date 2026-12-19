@@ -602,15 +602,15 @@ export function PlayScreen({ t, initial, birthYear, selfAge, ghost, dev = false,
               <p className="mx-auto mt-1 text-center text-[10px] leading-5 tracking-wider text-dim">
                 {env.econ > 0 ? (
                   <>
-                    好景気のあいだは、給料が上がりやすく、仕事も見つかりやすくなります。
+                    好景気のあいだは給料が上がりやすく、仕事も見つかりやすくなる。
                     <br />
                     株価にも、ゆるく追い風です。
                   </>
                 ) : (
                   <>
-                    不況のあいだは、給料が伸びにくく、就職や転職がむずかしくなります。
+                    不況のあいだは、給料が伸びにくく、就職や転職がむずかしくなる。
                     <br />
-                    職を失う確率も上がり、株価には、ゆるく向かい風です。
+                    職を失う確率も上がり、株価にはゆるく向かい風。
                   </>
                 )}
               </p>
@@ -715,7 +715,7 @@ function LifeRibbon({ age, year, dead, startAge, events }: { age: number; year: 
           <span aria-hidden className={`text-[10px] text-warm transition-transform ${mList ? "rotate-180" : ""}`}>▼</span>
         </button>
         {!mList ? null : dots.length === 0 ? (
-          <p className="mt-2 text-xs leading-6 tracking-wider text-dim">まだ、節目はありません。</p>
+          <p className="mt-2 text-xs leading-6 tracking-wider text-dim">まだ節目がありません。</p>
         ) : (
           <ol className="mt-2 max-h-[40dvh] space-y-2.5 overflow-y-auto pr-1">
             {dots.map((e, i) => (
@@ -744,7 +744,7 @@ function LifeRibbon({ age, year, dead, startAge, events }: { age: number; year: 
               <button type="button" onClick={() => setList(false)} className="border border-line px-2 py-0.5 text-[11px] tracking-wider text-haze hover:border-haze hover:text-mist">閉じる ✕</button>
             </p>
             {dots.length === 0 ? (
-              <p className="mt-3 text-xs leading-6 tracking-wider text-dim">まだ、節目はありません。</p>
+              <p className="mt-3 text-xs leading-6 tracking-wider text-dim">まだ節目がありません。</p>
             ) : (
               <ol className="mt-3 space-y-2.5">
                 {dots.map((e, i) => (
@@ -816,7 +816,7 @@ function RelationPanel({ p }: { p: GameState["person"] }) {
   return (
     <div className="mt-6 rounded-sm border border-line bg-panel/60 px-4 py-3">
       <p className="text-xs tracking-[0.3em] text-warm">人間関係</p>
-      <p className="mt-1 text-[11px] leading-4 tracking-wider text-dim">いま関係のある人との距離。つながり・相性・同居・最近の出来事で、変わります。{p.concern ? `いまは、「${CONCERN_LABEL[p.concern.kind]}」に向き合っています。解決するまで、それに関する出来事が多く起きます。` : ""}</p>
+      <p className="mt-1 text-[11px] leading-4 tracking-wider text-dim">いま関係のある人との距離。つながり・相性・同居・最近の出来事で、変わります。{p.concern ? `いまは、「${CONCERN_LABEL[p.concern.kind]}」に向き合っています。` : ""}</p>
       {GROUP_ORDER.map((g) => ({ g, list: rels.filter((r) => groupOfRelation(r) === g) })).filter((x) => x.list.length > 0).map(({ g, list }) => (
       <div key={g} className="mt-4">
       <p className="border-l-2 border-line pl-2 text-[11px] tracking-[0.3em] text-haze">{g}</p>

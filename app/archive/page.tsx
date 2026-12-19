@@ -31,7 +31,7 @@ function EntryCard({ e }: { e: ArchiveEntry }) {
       {/* 見出し(スマホでは、タップで、詳しい内容が下にひらく) */}
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="block w-full px-5 py-5 text-left sm:cursor-default sm:px-6 sm:py-6">
         <span className="flex items-center justify-between gap-3 text-xs tracking-[0.2em] text-haze">
-          <span className="keep">公開された人生</span>
+          <span className="keep">他の誰かの一生</span>
           <span className="keep">{e.branchAge}歳のとき</span>
         </span>
         <span className="mt-3 block text-[11px] tracking-[0.2em] text-warm">あなたの人生のターニングポイント{tp.kind ? `(${tp.kind})` : ""}</span>
@@ -185,12 +185,12 @@ export default function ArchivePage() {
     <div className="mx-auto w-full max-w-[120rem] px-[2.5vw] pb-24 pt-12 sm:px-12">
       <h1 className="text-center text-2xl tracking-[0.3em] text-mist">誰かの人生</h1>
       <p className="cq mx-auto mt-6 w-full max-w-2xl text-center text-base leading-9 tracking-wider text-haze [--fit:30]">
-        <span className="fit-line">ターニングポイントのもう一方を歩いた人たちの、一生です。</span>
+        <span className="fit-line">誰かのシミュレート結果</span>
       </p>
 
       {/* 検索: 人生の特徴(ターニングポイント・職業・地域・最期の原因・出来事)で探す */}
       <section className="mt-10 rounded-sm border border-line bg-panel/80 px-5 py-5 backdrop-blur-sm">
-        <p className="text-xs tracking-[0.3em] text-warm">人生の特徴で探す</p>
+        <p className="text-xs tracking-[0.3em] text-warm">条件で探す</p>
         <input
           type="search"
           value={f.q}
@@ -256,13 +256,13 @@ export default function ArchivePage() {
       <section className="mt-14">
         <h2 className="border-l-2 border-warm pl-4 text-lg tracking-[0.2em] text-warm">公開された人生</h2>
         {!archiveEnabled ? (
-          <p className="mt-6 text-sm leading-8 tracking-wider text-haze">人生を公開する機能は、まだ準備中です。</p>
+          <p className="mt-6 text-sm leading-8 tracking-wider text-haze">準備中です。</p>
         ) : shared === null ? (
           <p className="mt-6 text-sm tracking-wider text-haze">読み込んでいます</p>
         ) : shared.length === 0 ? (
           <p className="mt-6 text-sm leading-8 tracking-wider text-haze">まだ公開された人生はありません。あなたの結果を保存するときに公開することもできます。</p>
         ) : sharedF.length === 0 ? (
-          <p className="mt-6 text-sm leading-8 tracking-wider text-haze">条件に合う公開された人生は見つかりませんでした。</p>
+          <p className="mt-6 text-sm leading-8 tracking-wider text-haze">条件に合うシミュレート結果は見つかりませんでした。</p>
         ) : (
           <PagedGrid entries={sharedF} />
         )}

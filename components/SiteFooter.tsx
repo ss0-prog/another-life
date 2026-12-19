@@ -19,7 +19,7 @@ const ABOUT = [
 
 const PROMISES = [
   { mark: "無", text: "ログインなしで遊べます" },
-  { mark: "虚", text: "株価は完全な架空です。景気は過去が実際の統計、未来がランダムです" },
+  { mark: "虚", text: "株価は完全な架空です。" },
   { mark: "占", text: "占いや予言ではありません" },
 ] as const;
 
@@ -121,7 +121,7 @@ export function SiteFooter() {
         <div className="font-gothic mt-10 border-t border-line/60 pt-6">
           <p className="text-xs tracking-[0.35em] text-warm">このシミュレーションについて</p>
           <p className="mt-3 text-left text-xs leading-6 tracking-wider text-haze sm:text-[13px] sm:leading-7">
-            このシミュレーションの結果は、あなたを肯定したり否定したりするものではありません。占いや予言でもなく、あなたの価値や将来を示すものでもない、あくまでゲームです。
+            このシミュレーションの結果は、あなたを肯定したり否定したりするものではありません。
           </p>
         </div>
 

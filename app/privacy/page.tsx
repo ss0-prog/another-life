@@ -12,23 +12,23 @@ const link = "underline underline-offset-4 hover:text-warm";
 
 export default function PrivacyPage() {
   return (
-    <PageShell title="プライバシーポリシー" lead="「別の宇宙のあなた」(以下「本サービス」)が、利用者の情報をどのように取り扱うかを定めます。">
-      <Section title="1. 基本的な考え方">
-        <p>本サービスは、ログインをしなくても遊べるように作られています。入力していただいた情報は、本サービスの提供に必要な範囲でのみ取り扱い、ほかのサービスやほかの目的には使用しません。</p>
+    <PageShell title="プライバシーポリシー" lead="「別の宇宙のあなた」(以下「本サービス」)は、以下の規定において利用者の情報を取り扱います。">
+      <Section title="1. 基本設計">
+        <p>本サービスは、ログインをしなくても遊べるように作られています。入力していただいた情報は、本サービスの提供に必要な範囲でのみ取り扱い、ほかのサービスやほかの目的には一切使用しません。</p>
       </Section>
 
       <Section title="2. 取り扱う情報と利用目的">
         <ul className="list-disc space-y-3 pl-6">
           <li>
             <strong className="font-bold text-mist">シミュレーションへの入力内容</strong>
-            : 年齢・出生地・性別・仕事・貯金などの入力は、お使いの端末(ブラウザ)の中でのみ計算に使用します。運営者のサーバーには送信しません。
+            : 年齢・出生地・性別・仕事・貯金などの入力は、お使いの端末(ブラウザ)の中でのみ計算に使用します。運営者等の如何なるサーバーにも送信しません。
           </li>
           <li>
             <strong className="font-bold text-mist">ログイン情報</strong>
             : Google アカウントでログインした場合に限り、ログインの識別に必要な情報を取得します。パスワードは本サービスでは取り扱いません。
           </li>
           <li>
-            <strong className="font-bold text-mist">保存した結果</strong>
+            <strong className="font-bold text-mist">セーブデータ</strong>
             : ログイン中に保存した結果を、ご本人の確認と再表示のために保管します。
           </li>
           <li>
@@ -36,14 +36,14 @@ export default function PrivacyPage() {
             : 利用者が公開を選んだ場合に限り、「誰かの人生」への掲載のために使用します。
           </li>
           <li>
-            <strong className="font-bold text-mist">お問い合わせの内容</strong>
-            : お名前(任意)とお問い合わせ内容を、内容の確認のためにのみ使用します。メールアドレスは、お預かりしません。
+            <strong className="font-bold text-mist">お問い合わせ</strong>
+            : お名前(任意)とお問い合わせ内容をお書きください。返信が必要な文面の場合、４営業日以内に返信いたします。
           </li>
         </ul>
       </Section>
 
-      <Section title="3. 端末への保存">
-        <p>ログインをしていない場合は、結果と最後に入力した条件を、お使いのブラウザの中に保存します。条件は、トップ画面の「この端末の記憶を消す」からいつでも削除できます。ブラウザのデータを消去した場合も、同様に削除されます。</p>
+      <Section title="3. 端末へのセーブデータ">
+        <p>ログインをしていない場合は、結果と最後に入力した条件を、お使いのブラウザの中に保存します。条件は、トップ画面の「この端末における設定を削除する」からいつでも削除できます。ブラウザのデータを消去した場合も、同様に削除されます。</p>
         <p>ランダムで始めた人生は、履歴(最新5件)とお気に入り(5件まで)として、同じくブラウザの中に残ります。お気に入りに入れられるのは、ログインした方のみです。</p>
       </Section>
 
@@ -64,7 +64,6 @@ export default function PrivacyPage() {
       <Section title="5. 外部サービスの利用">
         <ul className="list-disc space-y-3 pl-6">
           <li>ログインと結果の保管には、Google の提供するサービスを利用しています。これらの取り扱いは、Google のプライバシーポリシーに従います。</li>
-          <li>サイトの閲覧状況(どのページが見られたか、どこから来たかなど)を知るため、Google アナリティクスと Cloudflare Web Analytics を利用しています。Google アナリティクスは、Cookie を使って情報を集めます。入力していただいた人生の内容や、お名前・連絡先は送りません。Google アナリティクスについては、<a href="https://policies.google.com/technologies/partner-sites" className={link} target="_blank" rel="noopener noreferrer">Google のポリシー</a>をご覧ください。</li>
           <li>職業を「声で探す」機能は、お使いのブラウザの音声認識機能を利用します。本サービスは、音声を受け取らず、保存もしません。</li>
         </ul>
       </Section>
@@ -87,7 +86,7 @@ export default function PrivacyPage() {
 
       <Section title="9. 本ポリシーの変更">
         <p>必要に応じて、本ポリシーの内容を変更することがあります。変更した場合は、このページに掲載した時点で効力を生じます。</p>
-        <p className="text-sm text-haze">最終改定日: 2026年11月5日</p>
+        <p className="text-sm text-haze">最終改定日: 2026年12月5日</p>
       </Section>
     </PageShell>
   );

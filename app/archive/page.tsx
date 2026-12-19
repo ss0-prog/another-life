@@ -20,7 +20,6 @@ const splitLabel = (label: string) => {
 
 function EntryCard({ e }: { e: ArchiveEntry }) {
   const [open, setOpen] = useState(false);
-  const date = e.createdAt ? new Date(e.createdAt).toLocaleDateString("ja-JP", { year: "numeric", month: "numeric", day: "numeric" }) : null;
   const tp = splitLabel(e.branchLabel);
   const lives = [{ label: "この人生", life: e.alt, color: "var(--color-warm)" }];
   // 年表から、ターニングポイントのあとの出来事を、ひとつ紹介する(人生の中ほどのもの)。
@@ -89,8 +88,7 @@ function EntryCard({ e }: { e: ArchiveEntry }) {
             <span className="text-warm">{highlight.age}歳</span>　{splitEvent(highlight.event).main}
           </p>
         )}
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <span className="text-[11px] tracking-wider text-dim">{date ?? ""}</span>
+        <div className="mt-auto flex items-center justify-end gap-3 pt-5">
           <Link href={`/archive/view?id=${e.id}`} className="keep border border-warm/60 bg-warm/10 px-4 py-1.5 text-xs tracking-[0.2em] text-mist transition-colors hover:border-warm hover:bg-warm/20">
             詳しく見る →
           </Link>

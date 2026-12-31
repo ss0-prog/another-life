@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "firebase": "^13.0.0",
+    "firebase": "^13.5.1",
     "framer-motion": "^12.0.0",
     "next": "^16.4.6",
     "react": "^19.0.0",
